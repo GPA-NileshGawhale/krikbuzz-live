@@ -3,8 +3,10 @@
 A mobile-first, real-time cricket match centre built for the **India AI Open (Round 2: Full Stack Developer - Build)**. Features an always-live ball simulator (`demo`), WebSocket fan-out with sequence-based reconnect replay, next-over predictions with a live leaderboard, rate-limited and AI-moderated fan chat, and grounded AI commentary/Q&A.
 
 ## Live Deployment
-- **Frontend (Vercel):** `<YOUR_VERCEL_URL>`
-- **Backend API & WebSocket (Render):** `<YOUR_RENDER_URL>`
+- **Frontend (Vercel):** [https://krikbuzz-live-phi-one.vercel.app/](https://krikbuzz-live-phi-one.vercel.app/)
+- **Backend API & WebSocket (Render):** [https://krikbuzz-live-wnlt.onrender.com](https://krikbuzz-live-wnlt.onrender.com)
+
+> *Note: Render's free tier spins down after inactivity, so the first request may take ~50 seconds to wake up.*
 
 ## Features Implemented
 - **M1 Auth & Roles:** JWT-based signup/login with server-side `fan` and `admin` role enforcement.
@@ -25,31 +27,25 @@ python -m venv venv
 pip install -r requirements.txt
 cp .env.example .env  # Add your GEMINI_API_KEY and JWT_SECRET
 python main.py
+```
 
+### Frontend (React + Vite)
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
- ## Frontend (React + Vite) :- 
-    cd frontend
-    npm install
-    npm run dev
-
-## Environment Variables (backend/.env.example)
-
-    JWT_SECRET — secret key for signing JWT tokens
-
-    GEMINI_API_KEY — Google Gemini API key
-
-    ADMIN_EMAIL / ADMIN_PASSWORD — seeded admin account credentials
-
-    CORS_ORIGINS — allowed origins (* for demo)
+## Environment Variables (`backend/.env.example`)
+- `JWT_SECRET` — secret key for signing JWT tokens
+- `GEMINI_API_KEY` — Google Gemini API key
+- `ADMIN_EMAIL` / `ADMIN_PASSWORD` — seeded admin account credentials
+- `CORS_ORIGINS` — allowed origins (`*` for demo)
 
 ## Test Credentials
-
-    Admin Login: admin@krikbuzz.live / admin123 (required for POST /api/matches/:id/simulate)
-
-    Fan Login: Register any account via /api/auth/signup or the UI.
+- **Admin Login:** `admin@krikbuzz.live` / `admin123` (required for `POST /api/matches/:id/simulate`)
+- **Fan Login:** Register any account via `/api/auth/signup` or the UI.
 
 ## AI Usage Log
-
-    Used AI coding assistance to scaffold the FastAPI WebSocket hub, SQLite schema, and React Tailwind UI.
-
-    Used gemini-3.5-flash-lite at runtime for async commentary (throttled for wickets/boundaries), chat moderation, and grounded match Q&A, with deterministic fallbacks if the API is unreachable or rate-limited.
+- Used AI coding assistance to scaffold the FastAPI WebSocket hub, SQLite schema, and React Tailwind UI.
+- Used `gemini-3.5-flash-lite` at runtime for async commentary (throttled for wickets/boundaries), chat moderation, and grounded match Q&A, with deterministic fallbacks if the API is unreachable or rate-limited.
